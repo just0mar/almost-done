@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-equ}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ../../
+      dockerfile: Dockerfile
+    image: equipex-dotnet_backend:latest
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Host=db;Database=${POSTGRES_DB:-equ};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD}
+      - Jwt__Secret=${JWT_SECRET}
+      - Jwt__Issuer=${JWT_ISSUER}
+      - Jwt__Audience=${JWT_AUDIENCE}
+      - Jwt__ExpiresInMinutes=${JWT_EXPIRES_IN_MINUTES}
+      - Jwt__RefreshTokenExpiryDays=${JWT_REFRESH_TOKEN_EXPIRY_DAYS}
+      - Google__ClientId=${GOOGLE_CLIENT_ID}
+      - Google__ClientSecret=${GOOGLE_CLIENT_SECRET}
+      - Google__CallbackPath=${GOOGLE_CALLBACK_PATH}
+      - Email__SmtpHost=${SMTP_HOST}
+      - Email__SmtpPort=${SMTP_PORT}
+      - Email__SenderEmail=${SMTP_SENDER_EMAIL}
+      - Email__SenderName=${SMTP_SENDER_NAME}
+      - Email__Password=${SMTP_PASSWORD}
+      - Storage__BucketName=${STORAGE_BUCKET_NAME}
+      - Storage__AccessKey=${STORAGE_ACCESS_KEY}
+      - Storage__SecretKey=${STORAGE_SECRET_KEY}
+      - Microservice__BaseUrl=${CHATBOT_BASE_URL}
+      - Microservice__ServiceToken=${BACKEND_CHATBOT_SERVICE_TOKEN}
+      - StatsExtractor__BaseUrl=http://extractor:8100
+    ports:
+      - "80:8080"
+    restart: unless-stopped
+
+  extractor:
+    build:
+      context: ../../extractor_api
+      dockerfile: Dockerfile
+    image: equipex-extractor:latest
+    ports:
+      - "8100:8100"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

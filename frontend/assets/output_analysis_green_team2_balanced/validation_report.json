@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "input_video_path": "video_2026-03-01_17-11-53.mp4",
+    "total_frames": 4525,
+    "fps": 29.993371630578878,
+    "stubs_used": true,
+    "num_unique_player_ids": 241,
+    "frames_with_ball": 4525,
+    "frames_with_possession": 2825,
+    "frames_with_valid_team_assignment": 26330,
+    "num_passes": 77,
+    "num_interceptions": 28,
+    "frames_with_valid_court_keypoints": 2291,
+    "frames_with_tactical_positions": 2024,
+    "warnings": [
+      "Unique player ID count is suspiciously high."
+    ]
+  },
+  "frame_coverage": {
+    "ball_tracks": {
+      "rows": 4525,
+      "frames_present": 4525,
+      "missing_frames": 0
+    },
+    "player_tracks": {
+      "rows": 26352,
+      "frames_present": 4367,
+      "missing_frames": 158
+    },
+    "player_assignment": {
+      "rows": 26352,
+      "frames_present": 4367,
+      "missing_frames": 158
+    },
+    "ball_possession": {
+      "rows": 4525,
+      "frames_present": 4525,
+      "missing_frames": 0
+    },
+    "passes": {
+      "rows": 77,
+      "frames_present": 77,
+      "missing_frames": 4448
+    },
+    "interceptions": {
+      "rows": 28,
+      "frames_present": 28,
+      "missing_frames": 4497
+    },
+    "court_keypoints": {
+      "rows": 81450,
+      "frames_present": 4525,
+      "missing_frames": 0
+    },
+    "tactical_player_positions": {
+      "rows": 8826,
+      "frames_present": 2024,
+      "missing_frames": 2501
+    },
+    "player_metrics": {
+      "rows": 3292,
+      "frames_present": 1183,
+      "missing_frames": 3342
+    }
+  },
+  "quality": {
+    "unknown_team_percent": 0.0008348512446873103,
+    "player_track_frame_coverage": 0.9650828729281768,
+    "court_keypoint_frame_coverage": 0.5062983425414365
+  },
+  "warnings": [
+    "Unique player ID count is suspiciously high."
+  ]
+}

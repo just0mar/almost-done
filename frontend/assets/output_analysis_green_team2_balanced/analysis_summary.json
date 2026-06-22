@@ -1,0 +1,17 @@
+{
+  "input_video_path": "video_2026-03-01_17-11-53.mp4",
+  "total_frames": 4525,
+  "fps": 29.993371630578878,
+  "stubs_used": true,
+  "num_unique_player_ids": 241,
+  "frames_with_ball": 4525,
+  "frames_with_possession": 2825,
+  "frames_with_valid_team_assignment": 26330,
+  "num_passes": 77,
+  "num_interceptions": 28,
+  "frames_with_valid_court_keypoints": 2291,
+  "frames_with_tactical_positions": 2024,
+  "warnings": [
+    "Unique player ID count is suspiciously high."
+  ]
+}
